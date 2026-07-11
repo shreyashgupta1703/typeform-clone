@@ -128,7 +128,15 @@ function BuilderHeader() {
               onClick={async () => {
                 try {
                   await api.put(`/forms/${state.form?.id}`, { status: 'PUBLISHED' });
-                  dispatch({ type: 'SET_FORM', payload: { ...state.form, status: 'PUBLISHED' } });
+                  if (state.form) {
+                    dispatch({
+                      type: 'SET_FORM',
+                      payload: {
+                        ...state.form,
+                        status: 'PUBLISHED' as const,
+                      },
+                    });
+                  }
                   navigator.clipboard.writeText(`${window.location.origin}/form/${state.form?.id}`);
                   setLinkCopied(true);
                   setTimeout(() => setLinkCopied(false), 2000);
